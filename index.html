@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#030704">
 <title>Key Lime Maritime | Boat Removal &amp; Disposal — Florida, Minnesota, California</title>
@@ -33,9 +34,9 @@
   --white-off:  oklch(97.4% 0.003 152);
   --text-body:  oklch(17% 0.012 152);
   --text-mid:   oklch(37% 0.010 152);
-  --text-muted: oklch(54% 0.008 152);
+  --text-muted: oklch(50% 0.008 152);
   --lime:       oklch(75% 0.22 136);
-  --lime-dark:  oklch(57% 0.19 136);
+  --lime-dark:  oklch(51% 0.18 136);
   --lime-pale:  oklch(96% 0.06 136);
   --lime-vivid: oklch(79% 0.24 132);
   --border:     oklch(90% 0.005 152);
@@ -80,11 +81,18 @@ p { text-wrap: pretty; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; }
+::selection { background: var(--lime); color: var(--navy-deep); }
+html { scrollbar-color: oklch(45% 0.01 152) var(--navy-deep); accent-color: var(--lime-dark); }
+input, textarea { caret-color: var(--lime-dark); }
 :focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--lime-dark);
   outline-offset: 3px;
   border-radius: 4px;
 }
+/* Dark surfaces take the bright lime ring; lime-dark disappears on navy */
+nav :focus-visible, .nav-overlay :focus-visible, .hero :focus-visible, .how-section :focus-visible,
+.gallery-section :focus-visible, footer :focus-visible { outline-color: var(--lime); }
+.ico-ext { width: 0.85em; height: 0.85em; display: inline-block; vertical-align: -0.05em; flex-shrink: 0; }
 
 /* ============================================================
    NAV — dark, glassy
@@ -147,7 +155,7 @@ nav.scrolled { background: oklch(6% 0.012 152 / 0.97); }
   display: flex; align-items: center; gap: 10px;
   font-family: var(--font-maritime); font-size: 10.5px; font-weight: 600;
   letter-spacing: 4px; text-transform: uppercase;
-  color: rgba(255,255,255,0.42);
+  color: rgba(255,255,255,0.55);
   margin-top: 6px;
 }
 .footer-wm-maritime::before { content: ''; width: 20px; height: 1px; background: var(--lime); opacity: 0.65; flex-shrink: 0; }
@@ -227,11 +235,12 @@ nav.scrolled { background: oklch(6% 0.012 152 / 0.97); }
   font-size: 16px; border-bottom: none; font-weight: 400;
 }
 .nav-overlay .ov-cta::before { display: none; }
+.nav-overlay .ov-cta:hover { color: var(--navy); background: var(--lime-vivid); }
 .nav-overlay-social {
   margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);
   display: flex; align-items: center; gap: 12px;
 }
-.nav-overlay-social span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-right: 4px; }
+.nav-overlay-social span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-right: 4px; }
 .social-icon {
   width: 40px; height: 40px; border-radius: 50%;
   background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
@@ -284,25 +293,13 @@ nav.scrolled { background: oklch(6% 0.012 152 / 0.97); }
 }
 .hero-inner {
   position: relative; z-index: 10;
-  max-width: var(--max-w); margin: 0 auto; width: 100%;
+  max-width: calc(var(--max-w) + var(--px) * 2); margin: 0 auto; width: 100%;
   padding: calc(var(--nav-h) + 64px) var(--px) 120px;
 }
 @keyframes heroIn {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.hero-eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-body); font-size: 10px; font-weight: 700;
-  letter-spacing: 3px; text-transform: uppercase;
-  color: var(--lime); margin-bottom: 28px;
-  animation: heroIn 0.8s var(--ease-out-expo) 0.08s both;
-}
-.hero-eyebrow::before {
-  content: ''; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--lime); animation: pulse 2.4s ease infinite;
-}
-@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.25; transform:scale(0.65); } }
 .hero h1 {
   font-family: var(--font-display);
   font-style: italic;
@@ -315,7 +312,7 @@ nav.scrolled { background: oklch(6% 0.012 152 / 0.97); }
 .hero h1 .l1 { animation-delay: 0.2s; }
 .hero h1 .accent { color: var(--lime-vivid); font-size: 1.05em; animation-delay: 0.32s; }
 .hero h1 .dim {
-  color: rgba(255,255,255,0.3); font-weight: 400;
+  color: rgba(255,255,255,0.44); font-weight: 400;
   font-size: 0.4em; letter-spacing: 0.08em; text-transform: uppercase;
   margin-top: 8px; animation-delay: 0.44s;
 }
@@ -448,7 +445,7 @@ nav.scrolled { background: oklch(6% 0.012 152 / 0.97); }
 .seal:hover .seal-icon { transform: translateY(-5px) rotate(-6deg); box-shadow: 0 18px 36px oklch(57% 0.19 136 / 0.4), inset 0 1px 0 rgba(255,255,255,0.4); }
 .seal:hover .seal-ring { animation-play-state: paused; }
 .seal-name { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.3px; color: var(--text-body); margin-bottom: 4px; }
-.seal-sub { font-size: 10.5px; color: var(--lime-dark); font-weight: 600; letter-spacing: 0.4px; }
+.seal-sub { font-size: 11.5px; color: var(--lime-dark); font-weight: 600; letter-spacing: 0.4px; }
 .seal-sub .arrow { display: inline-block; transition: transform 0.18s; }
 .seal:hover .seal-sub .arrow { transform: translate(2px, -2px); }
 @keyframes sealSpin { to { transform: rotate(360deg); } }
@@ -458,22 +455,12 @@ nav.scrolled { background: oklch(6% 0.012 152 / 0.97); }
    ============================================================ */
 .section { padding: var(--py-xl) var(--px); }
 .section-inner { max-width: var(--max-w); margin: 0 auto; }
-.eyebrow {
-  font-family: var(--font-body); font-size: 10px; font-weight: 600;
-  letter-spacing: 3px; text-transform: uppercase;
-  color: var(--lime-dark); margin-bottom: 16px;
-  display: flex; align-items: center; gap: 10px;
-}
-.eyebrow::before {
-  content: ''; display: block;
-  width: 32px; height: 3px; background: var(--lime); border-radius: 2px; flex-shrink: 0;
-}
 h2.section-title {
   font-family: var(--font-display);
   font-size: clamp(40px, 6.2vw, 68px);
   font-weight: 400; line-height: 0.96;
   letter-spacing: 0.2px; color: var(--text-body);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 .section-desc {
   font-size: 16px; color: var(--text-muted);
@@ -485,30 +472,31 @@ h2.section-title {
    ============================================================ */
 .how-section { background: var(--navy-mid); overflow: hidden; }
 .how-inner {
-  max-width: var(--max-w); margin: 0 auto;
+  max-width: calc(var(--max-w) + var(--px) * 2); margin: 0 auto;
   padding: var(--py-xl) var(--px);
 }
 .how-top {
   display: flex; justify-content: space-between; align-items: flex-end;
-  gap: 40px; margin-bottom: 80px;
+  gap: 40px; margin-bottom: 56px;
 }
-.how-top .eyebrow { color: var(--lime); }
-.how-top .eyebrow::before { background: var(--lime); }
 .how-top h2.section-title { color: white; font-size: clamp(44px, 6.6vw, 80px); line-height: 0.92; }
 .how-top .section-desc { color: rgba(255,255,255,0.5); }
+/* The wipe clips the <img>, never the observed container: Chrome treats a
+   fully clipped target as off-screen, so a clipped container never reveals.
+   The container keeps a dark fill so the slot reads as reserved while loading. */
 .how-photo-strip {
-  width: 100%; height: 380px; position: relative;
+  width: 100%; height: clamp(260px, 30vw, 400px); position: relative;
   border-radius: 10px; overflow: hidden;
-  margin-bottom: 80px;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 1.1s var(--ease-out-expo);
+  margin-bottom: 64px;
+  background: var(--navy);
 }
-.how-photo-strip.visible { clip-path: inset(0 0 0 0); }
 .how-photo-strip img {
   width: 100%; height: 100%; object-fit: cover;
   object-position: center 55%;
   filter: saturate(0.85) brightness(0.82);
+  transition: clip-path 1.1s var(--ease-out-expo);
 }
+.js .how-photo-strip:not(.visible) img { clip-path: inset(0 100% 0 0); }
 .how-photo-strip::before {
   content: ''; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(
@@ -534,7 +522,7 @@ h2.section-title {
 .step-item + .step-item { padding-left: 40px; border-left: 1px solid rgba(255,255,255,0.09); }
 .step-n {
   font-family: var(--font-display); font-weight: 400;
-  font-size: 150px; line-height: 1; color: rgba(255,255,255,0.10);
+  font-size: 150px; line-height: 1; color: rgba(255,255,255,0.13);
   margin-bottom: 12px; display: block;
   font-variant-numeric: tabular-nums;
   transition: color 0.35s var(--ease-out-quart);
@@ -555,12 +543,13 @@ h2.section-title {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 80px; align-items: center;
 }
+.services-figure { position: relative; min-width: 0; }
 .services-visual {
-  position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 3/4;
-  clip-path: inset(0 0 0 100%);
+  position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/5;
+  background: var(--navy-mid);
   transition: clip-path 1s var(--ease-out-expo);
 }
-.services-visual.visible { clip-path: inset(0 0 0 0); }
+.js .services-figure:not(.visible) .services-visual { clip-path: inset(0 0 0 100%); }
 .services-visual img {
   width: 100%; height: 100%; object-fit: cover;
   filter: saturate(0.82) brightness(0.9);
@@ -575,11 +564,14 @@ h2.section-title {
   padding: 8px 16px; border-radius: 6px;
 }
 .services-img2 {
-  position: absolute; top: 20px; right: -20px;
-  width: 130px; height: 100px; border-radius: 12px; overflow: hidden;
-  border: 3px solid white;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  position: absolute; top: 28px; right: -28px; z-index: 2;
+  width: 168px; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden;
+  border: 4px solid var(--white);
+  background: var(--navy-mid);
+  box-shadow: 0 12px 32px oklch(12% 0.014 152 / 0.22);
+  transition: opacity 0.5s var(--ease-out-expo) 0.55s, transform 0.6s var(--ease-out-expo) 0.55s;
 }
+.js .services-figure:not(.visible) .services-img2 { opacity: 0; transform: translateY(12px); }
 .services-img2 img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8); }
 
 .services-list { margin-top: 40px; }
@@ -606,7 +598,7 @@ h2.section-title {
   padding: 18px 22px; background: var(--white-off);
   border: 1px solid var(--border); border-radius: 10px;
 }
-.states-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+.states-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
 .states-badges { display: flex; gap: 8px; }
 .state-badge {
   background: var(--navy); color: white;
@@ -630,8 +622,6 @@ h2.section-title {
   display: flex; align-items: flex-end; justify-content: space-between;
   gap: 24px; margin-bottom: 40px;
 }
-.gallery-header .eyebrow { color: var(--lime); margin-bottom: 0; }
-.gallery-header .eyebrow::before { background: var(--lime); }
 .gallery-header h2.section-title { color: white; margin-bottom: 10px; }
 .gallery-header .section-desc { color: rgba(255,255,255,0.5); margin-bottom: 0; }
 .gallery-grid {
@@ -651,19 +641,19 @@ h2.section-title {
 .gallery-grid-caption {
   position: absolute; bottom: 10px; left: 10px;
   background: rgba(255,255,255,0.9);
-  color: var(--navy); font-size: 10px; font-weight: 600;
+  color: var(--navy); font-size: 11px; font-weight: 600;
   letter-spacing: 1px; text-transform: uppercase;
   padding: 4px 10px; border-radius: 4px;
   font-family: var(--font-body);
 }
 /* Converging reveal — images slide in from opposite sides and meet in the middle */
-.gallery-left, .gallery-right {
+.js .gallery-left, .js .gallery-right {
   opacity: 0;
   transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
 }
-.gallery-left  { transform: translateX(-64px); }
-.gallery-right { transform: translateX(64px); }
-.gallery-left.visible, .gallery-right.visible { opacity: 1; transform: translateX(0); }
+.js .gallery-left  { transform: translateX(-64px); }
+.js .gallery-right { transform: translateX(64px); }
+.js .gallery-left.visible, .js .gallery-right.visible { opacity: 1; transform: translateX(0); }
 
 @media (max-width: 1023px) {
   .gallery-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; }
@@ -675,8 +665,8 @@ h2.section-title {
   .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 172px; gap: 5px; }
   .gallery-grid-item.wide { grid-column: span 2; }
   .gallery-grid-item { border-radius: 8px; }
-  .gallery-left  { transform: translateX(-34px); }
-  .gallery-right { transform: translateX(34px); }
+  .js .gallery-left  { transform: translateX(-34px); }
+  .js .gallery-right { transform: translateX(34px); }
 }
 @media (max-width: 479px) {
   .gallery-grid { grid-auto-rows: 140px; }
@@ -717,7 +707,7 @@ h2.section-title {
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .author-name { font-family: var(--font-display); font-size: 15px; font-weight: 400; letter-spacing: 0.2px; color: var(--text-body); margin-bottom: 2px; }
-.author-detail { font-size: 11px; color: var(--text-muted); }
+.author-detail { font-size: 12px; color: var(--text-muted); }
 
 /* ============================================================
    QUOTE SECTION — white with dark form bg
@@ -725,10 +715,10 @@ h2.section-title {
 .quote-section { background: var(--white); border-top: 1px solid var(--border); }
 .quote-layout {
   display: grid; grid-template-columns: 1fr 1fr;
-  gap: 80px; align-items: start;
+  gap: 80px; align-items: stretch;
 }
 .quote-photo {
-  position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/5;
+  position: relative; border-radius: 20px; overflow: hidden; min-height: 560px;
   min-width: 0;
   background-color: var(--navy-mid);
   background-image: url('oldblueboat.png');
@@ -748,8 +738,6 @@ h2.section-title {
 .quote-photo-text {
   position: absolute; bottom: 0; left: 0; right: 0; padding: 32px;
 }
-.quote-photo-text .eyebrow { color: var(--lime); margin-bottom: 8px; }
-.quote-photo-text .eyebrow::before { background: var(--lime); }
 .quote-photo-text h2.section-title { color: white; font-size: clamp(32px, 3.8vw, 46px); margin-bottom: 10px; }
 .quote-sub { font-size: 14px; color: rgba(255,255,255,0.5); margin-bottom: 24px; font-weight: 300; line-height: 1.6; }
 .perks { display: flex; flex-direction: column; gap: 12px; }
@@ -763,6 +751,14 @@ h2.section-title {
 }
 .form-title { font-family: var(--font-display); font-size: 26px; font-weight: 400; letter-spacing: 0.2px; color: var(--text-body); margin-bottom: 4px; }
 .form-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; font-weight: 300; }
+.chips-label { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; font-weight: 500; }
+.form-error {
+  display: none; margin-top: 14px; padding: 12px 14px; border-radius: 8px;
+  background: oklch(96% 0.03 25); border: 1px solid oklch(85% 0.08 25);
+  color: oklch(42% 0.15 25); font-size: 13px; line-height: 1.6;
+}
+.form-error.show { display: block; }
+.form-error a { color: inherit; font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .chip {
   background: var(--white-off); border: 1.5px solid var(--border);
@@ -771,12 +767,13 @@ h2.section-title {
   transition: all 0.18s; font-family: var(--font-body);
 }
 .chip:hover { border-color: var(--lime-dark); color: var(--lime-dark); }
+.chip:active { transform: scale(0.97); }
 .chip.on { background: var(--lime-pale); border-color: var(--lime); color: var(--lime-dark); font-weight: 600; }
 .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
 .fg { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .fg.full { grid-column: 1 / -1; }
 .fg label {
-  font-size: 10px; font-weight: 600; letter-spacing: 1px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.8px;
   text-transform: uppercase; color: var(--text-muted); font-family: var(--font-body);
 }
 .fg input, .fg select, .fg textarea {
@@ -789,10 +786,11 @@ h2.section-title {
   transition: border-color 0.18s, background 0.18s;
 }
 .fg input:focus, .fg select:focus, .fg textarea:focus {
-  border-color: var(--lime); background: var(--lime-pale);
+  border-color: var(--lime-dark); background: var(--lime-pale);
 }
+.fg input::placeholder, .fg textarea::placeholder { color: var(--text-muted); opacity: 1; }
 .fg input.error, .fg select.error { border-color: oklch(55% 0.2 25); }
-.fg .field-error { font-size: 11px; color: oklch(50% 0.18 25); margin-top: 2px; display: none; }
+.fg .field-error { font-size: 12px; color: oklch(45% 0.17 25); margin-top: 2px; display: none; }
 .fg .field-error.show { display: block; }
 .fg select option { background: white; }
 .fg textarea { resize: vertical; min-height: 88px; line-height: 1.6; }
@@ -807,7 +805,7 @@ h2.section-title {
 }
 .btn-submit:hover { background: var(--lime-dark); transform: translateY(-1px); box-shadow: 0 6px 24px oklch(55% 0.16 140 / 0.25); }
 .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-.form-note { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 10px; line-height: 1.65; }
+.form-note { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 10px; line-height: 1.65; }
 .form-note a { color: var(--lime-dark); text-decoration: none; }
 .success { text-align: center; padding: 48px 24px; display: none; }
 .success.show { display: block; animation: fadeUp 0.5s var(--ease-out-quart) both; }
@@ -828,7 +826,7 @@ h2.section-title {
   display: grid; grid-template-columns: 1fr 1.1fr;
   gap: 80px; align-items: start;
 }
-.faq-pricing .section-title { margin-bottom: 8px; }
+.faq-pricing .section-title { margin-bottom: 16px; }
 .pricing-card {
   margin-top: 36px;
   border: 1px solid var(--border);
@@ -853,9 +851,9 @@ h2.section-title {
 .pricing-divider { height: 1px; background: var(--border); }
 .pricing-example { padding: 20px 28px; display: flex; flex-direction: column; gap: 12px; }
 .pricing-ex-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-muted); }
-.pricing-ex-val { font-weight: 600; color: var(--text-body); font-family: var(--font-body); }
+.pricing-ex-val { font-weight: 600; color: var(--text-body); font-family: var(--font-body); font-variant-numeric: tabular-nums; }
 .pricing-note {
-  padding: 16px 28px 20px; font-size: 11px; color: var(--text-muted);
+  padding: 16px 28px 20px; font-size: 12px; color: var(--text-muted);
   line-height: 1.75; border-top: 1px solid var(--border);
   background: oklch(98% 0.004 152);
 }
@@ -871,7 +869,11 @@ h2.section-title {
 .pricing-highlight-arrow { transition: transform 0.18s; }
 .pricing-highlight:hover .pricing-highlight-arrow { transform: translateX(2px); }
 
-.faq-list .eyebrow { margin-bottom: 28px; }
+.faq-heading {
+  font-family: var(--font-display); font-size: 26px; font-weight: 400;
+  letter-spacing: 0.2px; color: var(--text-body); line-height: 1.1;
+  margin-bottom: 20px;
+}
 .faq-items { display: flex; flex-direction: column; }
 .faq-item { border-bottom: 1px solid var(--border); }
 .faq-item:first-of-type { border-top: 1px solid var(--border); }
@@ -926,19 +928,19 @@ footer {
   gap: 40px; padding-bottom: 48px;
   border-bottom: 1px solid rgba(255,255,255,0.07);
 }
-.footer-brand p { font-size: 12px; line-height: 1.85; max-width: 30ch; color: rgba(255,255,255,0.38); margin-bottom: 16px; }
+.footer-brand p { font-size: 13px; line-height: 1.8; max-width: 32ch; color: rgba(255,255,255,0.62); margin-bottom: 16px; }
 .footer-addresses-inline {
   display: flex; flex-wrap: wrap; gap: 4px 8px;
-  font-size: 11px; color: rgba(255,255,255,0.22); margin-bottom: 18px;
+  font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 18px;
 }
-.footer-addr-sep { color: rgba(255,255,255,0.15); }
+.footer-addr-sep { color: rgba(255,255,255,0.3); }
 .footer-col h4 {
-  font-size: 10px; font-weight: 600; letter-spacing: 2.5px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
   text-transform: uppercase; color: rgba(255,255,255,0.65);
   margin-bottom: 20px; font-family: var(--font-body);
 }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.footer-col a { text-decoration: none; color: rgba(255,255,255,0.38); font-size: 13px; transition: color 0.18s; }
+.footer-col a { text-decoration: none; color: rgba(255,255,255,0.64); font-size: 13px; transition: color 0.18s; }
 .footer-col a:hover { color: white; }
 .footer-social-col { display: flex; flex-direction: column; align-items: flex-start; }
 .footer-col a.social-icon { font-size: 0; transition: background 0.18s, color 0.18s, transform 0.18s var(--ease-out-quart); }
@@ -947,12 +949,12 @@ footer {
   margin-top: 24px; padding-top: 24px;
   border-top: 1px solid rgba(255,255,255,0.05);
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-  font-size: 11px; color: rgba(255,255,255,0.2);
+  font-size: 11px; color: rgba(255,255,255,0.5);
 }
-.footer-verify-line { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; color: rgba(255,255,255,0.28); }
-.footer-verify-line a { color: rgba(255,255,255,0.5); text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,0.25); transition: color 0.18s; }
+.footer-verify-line { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 12px; color: rgba(255,255,255,0.5); }
+.footer-verify-line a { display: inline-flex; align-items: center; gap: 3px; color: rgba(255,255,255,0.74); text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,0.3); transition: color 0.18s, border-color 0.18s; }
 .footer-verify-line a:hover { color: var(--lime); border-color: var(--lime); }
-.footer-verify-sep { color: rgba(255,255,255,0.15); }
+.footer-verify-sep { color: rgba(255,255,255,0.3); }
 
 /* ============================================================
    ANIMATIONS — a small deliberate set, not one repeated effect
@@ -962,27 +964,27 @@ footer {
   to   { opacity:1; transform:translateY(0); }
 }
 /* Default: fade + rise. Used for straightforward text content (FAQ, pricing, copy). */
-.reveal {
+.js .reveal {
   opacity:0; transform:translateY(38px);
   transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
 }
-.reveal.visible { opacity:1; transform:none; }
+.js .reveal.visible { opacity:1; transform:none; }
 
 /* Slide from left / right — used to alternate the How It Works steps */
-.reveal-l, .reveal-r {
+.js .reveal-l, .js .reveal-r {
   opacity: 0;
   transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
 }
-.reveal-l { transform: translateX(-30px); }
-.reveal-r { transform: translateX(30px); }
-.reveal-l.visible, .reveal-r.visible { opacity: 1; transform: translateX(0); }
+.js .reveal-l { transform: translateX(-30px); }
+.js .reveal-r { transform: translateX(30px); }
+.js .reveal-l.visible, .js .reveal-r.visible { opacity: 1; transform: translateX(0); }
 
 /* Scale pop — used for testimonial cards */
-.reveal-scale {
+.js .reveal-scale {
   opacity: 0; transform: scale(0.93) translateY(14px);
   transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-spring);
 }
-.reveal-scale.visible { opacity: 1; transform: scale(1) translateY(0); }
+.js .reveal-scale.visible { opacity: 1; transform: scale(1) translateY(0); }
 
 .reveal-d1 { transition-delay: 0.1s; }
 .reveal-d2 { transition-delay: 0.2s; }
@@ -992,8 +994,9 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
-  .reveal, .reveal-l, .reveal-r, .reveal-scale, .gallery-left, .gallery-right { opacity:1; transform:none; }
-  .how-photo-strip, .services-visual { clip-path: inset(0 0 0 0) !important; }
+  .js .reveal, .js .reveal-l, .js .reveal-r, .js .reveal-scale, .js .gallery-left, .js .gallery-right { opacity:1; transform:none; }
+  .js .how-photo-strip img, .js .services-visual { clip-path: none !important; }
+  .js .services-img2 { opacity: 1 !important; transform: none !important; }
 }
 
 /* ============================================================
@@ -1025,6 +1028,7 @@ footer {
   .services-layout { grid-template-columns: 1fr; gap: 48px; }
   .services-visual { aspect-ratio: 16/9; }
   .services-img2 { display: none; }
+  .services-figure { order: 2; }
   .quote-layout { grid-template-columns: 1fr; }
   .quote-photo { aspect-ratio: unset; min-height: 340px; }
   .quote-photo-text h2.section-title { font-size: clamp(26px, 5vw, 34px); }
@@ -1046,7 +1050,7 @@ footer {
   }
 
   .nav-wordmark .wm-main { font-size: 16px; }
-  .nav-wordmark .wm-maritime { font-size: 7px; letter-spacing: 2.2px; }
+  .nav-wordmark .wm-maritime { font-size: 8px; letter-spacing: 2.2px; }
 
   /* --- HERO --- */
   .hero-inner { padding: calc(var(--nav-h) + 28px) var(--px) 56px; }
@@ -1074,7 +1078,8 @@ footer {
     padding: 16px 20px;
     font-size: 14px;
   }
-  .hero-creds { gap: 10px 18px; padding-top: 24px; }
+  .hero-creds { gap: 8px 18px; padding-top: 24px; }
+  .hero-cred-dot { display: none; }
   .hero-cred { font-size: 12px; }
 
   /* --- CREDENTIALS --- */
@@ -1093,12 +1098,12 @@ footer {
   .steps-list { grid-template-columns: 1fr; margin-top: 8px; }
   .step-item { padding: 28px 0; display: flex; align-items: flex-start; gap: 20px; }
   .step-item + .step-item { padding-left: 0; border-left: none; }
-  .step-n { font-size: 40px; line-height: 1; margin-bottom: 0; flex-shrink: 0; width: 48px; color: rgba(255,255,255,0.12); }
+  .step-n { font-size: 40px; line-height: 1; margin-bottom: 0; flex-shrink: 0; width: 48px; color: rgba(255,255,255,0.36); }
   .step-body { flex: 1; }
   .step-item h3 { font-size: 17px; margin-bottom: 8px; }
   .step-item p { font-size: 13px; max-width: none; color: rgba(255,255,255,0.48); }
-  .reveal-l, .reveal-r { transform: translateY(24px); }
-  .reveal-l.visible, .reveal-r.visible { transform: translateY(0); }
+  .js .reveal-l, .js .reveal-r { transform: translateY(24px); }
+  .js .reveal-l.visible, .js .reveal-r.visible { transform: translateY(0); }
 
   /* --- SERVICES --- */
   .services-layout { grid-template-columns: 1fr; gap: 32px; }
@@ -1118,7 +1123,7 @@ footer {
   .testimonial { padding: 24px 20px; border-radius: 12px; }
   .testimonial-body { font-size: 14px; margin-bottom: 20px; }
   .author-name { font-size: 13px; }
-  .author-detail { font-size: 10px; }
+  .author-detail { font-size: 12px; }
 
   /* --- QUOTE SECTION --- */
   .quote-section { border-top: none; }
@@ -1131,8 +1136,6 @@ footer {
   .quote-photo img { display: none; }
   .quote-photo-overlay { display: block; }
   .quote-photo-text { position: absolute; padding: 36px var(--px) 32px; background: none; }
-  .quote-photo-text .eyebrow { color: var(--lime); margin-bottom: 10px; }
-  .quote-photo-text .eyebrow::before { background: var(--lime); }
   .quote-photo-text h2.section-title {
     color: white; font-size: clamp(26px, 8vw, 38px) !important;
     letter-spacing: 0; line-height: 1.05; margin-bottom: 20px; text-wrap: balance;
@@ -1154,7 +1157,7 @@ footer {
   .footer-addresses-inline { flex-direction: column; gap: 2px; }
   .footer-addr-sep { display: none; }
   .footer-col h4 { margin-bottom: 14px; }
-  .footer-bottom { flex-direction: column; gap: 10px; text-align: center; font-size: 10px; }
+  .footer-bottom { flex-direction: column; gap: 10px; text-align: center; font-size: 11px; }
   .footer-verify-line { justify-content: center; }
 }
 
@@ -1163,10 +1166,9 @@ footer {
    ============================================================ */
 @media (max-width: 479px) {
   :root { --px: 16px; }
-  .hero-eyebrow { font-size: 9px; letter-spacing: 2px; }
   .hero-sub { font-size: 14px; }
   .hero-actions .btn-primary, .hero-actions .btn-ghost { font-size: 13px; padding: 15px 18px; }
-  .hero-cred { font-size: 11px; }
+  .hero-cred { font-size: 12px; }
   .seal { width: 100%; }
   .step-n { font-size: 34px; width: 40px; }
   .step-item h3 { font-size: 16px; }
@@ -1261,7 +1263,6 @@ footer {
   <div class="hero-grain" aria-hidden="true"></div>
 
   <div class="hero-inner">
-    <div class="hero-eyebrow" aria-hidden="true">Licensed Removal Provider</div>
     <h1 id="hero-h1">
       <span class="l1">Your Boat.</span>
       <span class="accent">Gone.</span>
@@ -1293,26 +1294,25 @@ footer {
 <section class="credentials-section" id="credentials" aria-labelledby="credentials-h2">
   <div class="credentials-inner">
     <div class="credentials-head">
-      <div class="eyebrow">Credentials</div>
       <h2 class="section-title reveal" id="credentials-h2">Verified, not just claimed.</h2>
       <p class="section-desc reveal reveal-d1">500+ boats removed, and every license checks out. Click through to the state and federal registries yourself.</p>
     </div>
 
     <div class="cstats">
       <div class="cstat reveal">
-        <div class="cstat-n"><span class="count" data-target="500">0</span><em>+</em></div>
+        <div class="cstat-n"><span class="count" data-target="500">500</span><em>+</em></div>
         <div class="cstat-l">Boats Removed</div>
       </div>
       <div class="cstat reveal reveal-d1">
-        <div class="cstat-n"><em class="count" data-target="3">0</em> States</div>
+        <div class="cstat-n"><em class="count" data-target="3">3</em> States</div>
         <div class="cstat-l">FL · MN · CA</div>
       </div>
       <div class="cstat reveal reveal-d2">
-        <div class="cstat-n"><em>$</em><span class="count" data-target="50">0</span>/ft</div>
+        <div class="cstat-n"><em>$</em><span class="count" data-target="50">50</span>/ft</div>
         <div class="cstat-l">Starting Price</div>
       </div>
       <div class="cstat reveal reveal-d3">
-        <div class="cstat-n"><span class="count" data-target="24">0</span>hr</div>
+        <div class="cstat-n"><span class="count" data-target="24">24</span>hr</div>
         <div class="cstat-l">Quote Response</div>
       </div>
     </div>
@@ -1326,7 +1326,7 @@ footer {
           </div>
         </div>
         <div class="seal-name">FL State Verified</div>
-        <div class="seal-sub">Active LLC · Sunbiz <span class="arrow">↗</span></div>
+        <div class="seal-sub">Active LLC · Sunbiz <span class="arrow"><svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10.5l5-5M6.5 5.5h4v4"/></svg></span></div>
       </a>
       <a class="seal reveal-scale reveal-d1" href="https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=4434746" target="_blank" rel="noopener noreferrer" aria-label="Verify our USDOT motor carrier registration on FMCSA SAFER">
         <div class="seal-badge">
@@ -1336,7 +1336,7 @@ footer {
           </div>
         </div>
         <div class="seal-name">USDOT #4434746</div>
-        <div class="seal-sub">Active Carrier · FMCSA <span class="arrow">↗</span></div>
+        <div class="seal-sub">Active Carrier · FMCSA <span class="arrow"><svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10.5l5-5M6.5 5.5h4v4"/></svg></span></div>
       </a>
       <a class="seal reveal-scale reveal-d2" href="https://loadwrap.com/company/4434746-keylime-maritime-llc" target="_blank" rel="noopener noreferrer" aria-label="View our LoadWrap carrier trust score">
         <div class="seal-badge">
@@ -1344,7 +1344,7 @@ footer {
           <div class="seal-icon is-score" aria-hidden="true">97</div>
         </div>
         <div class="seal-name">Trust Score 97/100</div>
-        <div class="seal-sub">Zero Crashes · LoadWrap <span class="arrow">↗</span></div>
+        <div class="seal-sub">Zero Crashes · LoadWrap <span class="arrow"><svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10.5l5-5M6.5 5.5h4v4"/></svg></span></div>
       </a>
     </div>
   </div>
@@ -1354,7 +1354,6 @@ footer {
   <div class="how-inner">
     <div class="how-top">
       <div>
-        <div class="eyebrow">The Process</div>
         <h2 class="section-title reveal" id="how-h2">Simple from the first call.</h2>
       </div>
       <p class="section-desc reveal reveal-d1" style="max-width:40ch;">
@@ -1363,7 +1362,7 @@ footer {
     </div>
 
     <div class="how-photo-strip">
-      <img src="trailerbringingboatoutofwater.jpg" alt="Trailer hauling a boat out of the water" loading="lazy">
+      <img src="trailerbringingboatoutofwater.jpg" alt="Trailer hauling a boat out of the water" loading="lazy" decoding="async">
     </div>
 
     <div class="steps-list" role="list">
@@ -1396,16 +1395,17 @@ footer {
 <section class="section services-section" id="services" aria-labelledby="services-h2">
   <div class="section-inner">
     <div class="services-layout">
-      <div class="services-visual">
-        <img src="boatcraneliftingoutofwater.jpg" alt="Crane lifting a boat out of the water for removal" loading="lazy">
-        <div class="services-img2">
-          <img src="marinevessellaodedupontrailertransport.jpg" alt="Marine vessel loaded on trailer for transport" loading="lazy">
+      <div class="services-figure">
+        <div class="services-visual">
+          <img src="boatcraneliftingoutofwater.jpg" alt="Crane lifting a boat out of the water for removal" loading="lazy" decoding="async">
+          <div class="services-badge">Any Boat. Any Condition.</div>
         </div>
-        <div class="services-badge">Any Boat. Any Condition.</div>
+        <div class="services-img2">
+          <img src="marinevessellaodedupontrailertransport.jpg" alt="Marine vessel loaded on trailer for transport" loading="lazy" decoding="async">
+        </div>
       </div>
 
       <div>
-        <div class="eyebrow">What We Remove</div>
         <h2 class="section-title reveal" id="services-h2">We take it from here.</h2>
         <p class="section-desc reveal reveal-d1">
           Broken, abandoned, storm-damaged, or just unwanted. If it floats or used to, we'll handle it.
@@ -1467,7 +1467,6 @@ footer {
   <div class="gallery-section-inner">
     <div class="gallery-header">
       <div>
-        <div class="eyebrow">Our Work</div>
         <h2 class="section-title" id="gallery-h2">Jobs we've handled.</h2>
       </div>
       <p class="section-desc">A look at real jobs across Florida, Minnesota, and California.</p>
@@ -1476,8 +1475,8 @@ footer {
 
       <!-- Row 1: wide + 2 regular — converges from the left and right -->
       <div class="gallery-grid-item wide gallery-left">
-        <img src="boatcraneliftingoutofwater.jpg" alt="Crane lifting a boat out of the water" loading="lazy">
-        <div class="gallery-grid-caption">Crane Lift</div>
+        <img src="traileroversizehaulingboat.jpg" alt="Oversize trailer hauling a large boat" loading="lazy">
+        <div class="gallery-grid-caption">Oversize Haul</div>
       </div>
       <div class="gallery-grid-item gallery-right">
         <img src="boatontrailerreadyforremoval.jpg" alt="Boat on trailer ready for removal" loading="lazy">
@@ -1498,8 +1497,8 @@ footer {
         <div class="gallery-grid-caption">Disposal</div>
       </div>
       <div class="gallery-grid-item wide gallery-right">
-        <img src="traileroversizehaulingboat.jpg" alt="Oversize trailer hauling a large boat" loading="lazy">
-        <div class="gallery-grid-caption">Oversize Haul</div>
+        <img src="boatcraneliftingoutofwater.jpg" alt="Crane lifting a boat out of the water" loading="lazy">
+        <div class="gallery-grid-caption">Crane Lift</div>
       </div>
 
       <!-- Row 3: 4 regular -->
@@ -1526,7 +1525,6 @@ footer {
 <!-- ===================== TESTIMONIALS ===================== -->
 <section class="testimonials-section" id="testimonials" aria-labelledby="testimonials-h2">
   <div class="section-inner">
-    <div class="eyebrow">From Our Customers</div>
     <h2 class="section-title reveal" id="testimonials-h2">They had a boat problem. Now they don't.</h2>
     <div class="testimonials-grid">
       <div class="testimonial reveal-scale">
@@ -1575,7 +1573,6 @@ footer {
 
       <!-- Left: pricing -->
       <div class="faq-pricing">
-        <div class="eyebrow">Pricing</div>
         <h2 class="section-title reveal" id="faq-h2">Simple, honest pricing.</h2>
         <p class="section-desc reveal reveal-d1">No surprises. No hourly rates. One flat quote before we touch anything.</p>
 
@@ -1603,14 +1600,14 @@ footer {
           <div class="pricing-note">Rates vary by condition, location, and access. In-water extractions and storm jobs are quoted individually. Your quote is locked — no add-ons after the fact.</div>
           <a href="#quote" class="pricing-highlight">
             <span>Get your exact quote</span>
-            <span class="pricing-highlight-arrow" aria-hidden="true">→</span>
+            <svg class="pricing-highlight-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </a>
         </div>
       </div>
 
       <!-- Right: FAQ accordion -->
-      <div class="faq-list" role="list">
-        <div class="eyebrow">FAQ</div>
+      <div class="faq-list">
+        <h3 class="faq-heading">Common questions</h3>
         <div class="faq-items">
 
           <details class="faq-item reveal">
@@ -1659,7 +1656,6 @@ footer {
         <img src="oldblueboat.png" alt="Abandoned boat on a trailer in overgrown lot" loading="lazy">
         <div class="quote-photo-overlay" aria-hidden="true"></div>
         <div class="quote-photo-text">
-          <div class="eyebrow">Free Quote</div>
           <h2 class="section-title" id="quote-h2">One call. It's gone.</h2>
           <p class="quote-sub">One call away from never seeing your boat again.</p>
           <div class="perks">
@@ -1673,29 +1669,29 @@ footer {
 
       <!-- Right: form -->
       <div class="form-box" id="form-box">
-        <div id="form-fields">
+        <form id="form-fields" novalidate>
           <div class="form-title">Request a Quote</div>
           <p class="form-sub">We'll call you back within 24 hours.</p>
 
-          <p style="font-size:11px;color:var(--text-muted);margin-bottom:10px;font-weight:500;">Boat type (select all that apply):</p>
-          <div class="chips" role="group" aria-label="Boat types">
-            <button type="button" class="chip" onclick="toggleChip(this)">Powerboat</button>
-            <button type="button" class="chip" onclick="toggleChip(this)">Sailboat</button>
-            <button type="button" class="chip" onclick="toggleChip(this)">Pontoon</button>
-            <button type="button" class="chip" onclick="toggleChip(this)">Cabin Cruiser</button>
-            <button type="button" class="chip" onclick="toggleChip(this)">Commercial</button>
-            <button type="button" class="chip" onclick="toggleChip(this)">Other</button>
+          <p class="chips-label" id="chips-label">Boat type (select all that apply)</p>
+          <div class="chips" role="group" aria-labelledby="chips-label">
+            <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this)">Powerboat</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this)">Sailboat</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this)">Pontoon</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this)">Cabin Cruiser</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this)">Commercial</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this)">Other</button>
           </div>
 
           <div class="frow">
             <div class="fg">
               <label for="f-name">Full Name <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="f-name" autocomplete="name" required>
+              <input type="text" id="f-name" autocomplete="name" required aria-describedby="f-name-err">
               <span class="field-error" id="f-name-err">Please enter your name.</span>
             </div>
             <div class="fg">
               <label for="f-phone">Phone <span class="req" aria-hidden="true">*</span></label>
-              <input type="tel" id="f-phone" autocomplete="tel" required>
+              <input type="tel" id="f-phone" autocomplete="tel" inputmode="tel" required aria-describedby="f-phone-err">
               <span class="field-error" id="f-phone-err">Please enter a valid phone number.</span>
             </div>
           </div>
@@ -1706,7 +1702,7 @@ footer {
             </div>
             <div class="fg">
               <label for="f-state">State <span class="req" aria-hidden="true">*</span></label>
-              <select id="f-state" required>
+              <select id="f-state" required aria-describedby="f-state-err">
                 <option value="">Select state</option>
                 <option>Florida</option>
                 <option>Minnesota</option>
@@ -1718,11 +1714,11 @@ footer {
           <div class="frow">
             <div class="fg">
               <label for="f-city">City / Marina</label>
-              <input type="text" id="f-city" placeholder="e.g. Tampa">
+              <input type="text" id="f-city" autocomplete="address-level2" placeholder="e.g. Tampa">
             </div>
             <div class="fg">
               <label for="f-length">Boat Length (ft)</label>
-              <input type="number" id="f-length" min="8" max="200" placeholder="e.g. 28">
+              <input type="number" id="f-length" inputmode="numeric" min="8" max="200" placeholder="e.g. 28">
             </div>
           </div>
           <div class="frow">
@@ -1744,15 +1740,16 @@ footer {
               <textarea id="f-details" placeholder="Condition, access restrictions, urgency…"></textarea>
             </div>
           </div>
-          <button class="btn-submit" id="btn-submit" onclick="submitLead()">Request My Free Quote</button>
+          <button type="submit" class="btn-submit" id="btn-submit">Request My Free Quote</button>
+          <div class="form-error" id="form-error" role="alert"></div>
           <p class="form-note">
             By submitting you agree to be contacted about your removal request.
             Questions? <a href="mailto:keylimemaritime@gmail.com">keylimemaritime@gmail.com</a>
           </p>
-        </div>
+        </form>
 
-        <div class="success" id="form-success">
-          <div class="success-mark">✓</div>
+        <div class="success" id="form-success" role="status" tabindex="-1">
+          <div class="success-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h3>You're on our list.</h3>
           <p>
             We'll call you within 24 hours with a firm quote. No pressure, no obligation.<br>
@@ -1791,7 +1788,7 @@ footer {
           <li><a href="#services">In-Water Extraction</a></li>
           <li><a href="#services">Storm Damage</a></li>
           <li><a href="#services">Full Disposal</a></li>
-          <li><a href="marine-logistics.html">Marine Logistics &amp; Transport ↗</a></li>
+          <li><a href="marine-logistics.html">Marine Logistics &amp; Transport</a></li>
         </ul>
       </div>
 
@@ -1817,15 +1814,15 @@ footer {
     <div class="footer-verify-line">
       <span>Licensed &amp; Verified</span>
       <span class="footer-verify-sep">·</span>
-      <a href="https://search.sunbiz.org/Inquiry/corporationsearch/SearchResultDetail?inquirytype=EntityName&directionType=Initial&searchNameOrder=KEYLIMEMARITIME%20L250001865940&aggregateId=flal-l25000186594-ca8678b2-31aa-4411-85d9-5ab649207ca2&searchTerm=KEY%20LIME%20MARINE%20LLC&listNameOrder=KEYLIMEMARINE%20L110000474401" target="_blank" rel="noopener noreferrer">Sunbiz LLC ↗</a>
+      <a href="https://search.sunbiz.org/Inquiry/corporationsearch/SearchResultDetail?inquirytype=EntityName&directionType=Initial&searchNameOrder=KEYLIMEMARITIME%20L250001865940&aggregateId=flal-l25000186594-ca8678b2-31aa-4411-85d9-5ab649207ca2&searchTerm=KEY%20LIME%20MARINE%20LLC&listNameOrder=KEYLIMEMARINE%20L110000474401" target="_blank" rel="noopener noreferrer">Sunbiz LLC <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10.5l5-5M6.5 5.5h4v4"/></svg></a>
       <span class="footer-verify-sep">·</span>
-      <a href="https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=4434746" target="_blank" rel="noopener noreferrer">FMCSA SAFER ↗</a>
+      <a href="https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=4434746" target="_blank" rel="noopener noreferrer">FMCSA SAFER <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10.5l5-5M6.5 5.5h4v4"/></svg></a>
       <span class="footer-verify-sep">·</span>
-      <a href="https://loadwrap.com/company/4434746-keylime-maritime-llc" target="_blank" rel="noopener noreferrer">LoadWrap 97/100 ↗</a>
+      <a href="https://loadwrap.com/company/4434746-keylime-maritime-llc" target="_blank" rel="noopener noreferrer">LoadWrap 97/100 <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10.5l5-5M6.5 5.5h4v4"/></svg></a>
     </div>
 
     <div class="footer-bottom">
-      <span>© 2025 Key Lime Maritime · Licensed Direct Boat Removal Provider</span>
+      <span>© <span id="yr">2026</span> Key Lime Maritime · Licensed Direct Boat Removal Provider</span>
       <span style="letter-spacing:1px;">FL · MN · CA</span>
     </div>
   </div>
@@ -1859,6 +1856,8 @@ footer {
     else img.addEventListener('error', hideLogo, { once: true });
   });
 })();
+
+document.getElementById('yr').textContent = new Date().getFullYear();
 
 // Nav scroll shadow/opacity
 const nav = document.getElementById('main-nav');
@@ -1897,12 +1896,19 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 
-// Scroll reveal — several distinct motion styles, one shared observer
-const revealSelector = '.reveal, .reveal-l, .reveal-r, .reveal-scale, .how-photo-strip, .services-visual, .gallery-left, .gallery-right';
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll(revealSelector).forEach(el => revealObserver.observe(el));
+// Scroll reveal — several distinct motion styles, one shared observer.
+// Photo wipes observe their unclipped container (.how-photo-strip, .services-figure);
+// the clip itself sits on a child, so the target always has visible area.
+const revealSelector = '.reveal, .reveal-l, .reveal-r, .reveal-scale, .how-photo-strip, .services-figure, .gallery-left, .gallery-right';
+const revealEls = document.querySelectorAll(revealSelector);
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add('visible'));
+}
 
 // Count-up stats in the Credentials section
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1919,6 +1925,8 @@ function animateCount(el) {
   }
   requestAnimationFrame(tick);
 }
+// Real values ship in the HTML (no-JS, crawlers, link previews); zero them only when we'll count up
+if (!reduceMotion) document.querySelectorAll('.count[data-target]').forEach(el => { el.textContent = '0'; });
 const countObserver = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); countObserver.unobserve(e.target); } });
 }, { threshold: 0.5 });
@@ -1946,7 +1954,7 @@ const sectionObserver = new IntersectionObserver(entries => {
 sectionEls.forEach(el => sectionObserver.observe(el));
 
 // Chip toggle
-function toggleChip(el) { el.classList.toggle('on'); }
+function toggleChip(el) { const on = el.classList.toggle('on'); el.setAttribute('aria-pressed', String(on)); }
 
 // Validation
 function validateField(id, errId, check) {
@@ -1954,6 +1962,7 @@ function validateField(id, errId, check) {
   const err = errId ? document.getElementById(errId) : null;
   const ok = check(el.value.trim());
   el.classList.toggle('error', !ok);
+  el.setAttribute('aria-invalid', String(!ok));
   if (err) err.classList.toggle('show', !ok);
   return ok;
 }
@@ -1963,8 +1972,13 @@ async function submitLead() {
   const nameOk  = validateField('f-name',  'f-name-err',  v => v.length >= 2);
   const phoneOk = validateField('f-phone', 'f-phone-err', v => /^[\d\s\(\)\-\+\.]{7,}$/.test(v));
   const stateOk = validateField('f-state', 'f-state-err', v => v !== '');
-  if (!nameOk || !phoneOk || !stateOk) return;
+  if (!nameOk || !phoneOk || !stateOk) {
+    document.getElementById(!nameOk ? 'f-name' : !phoneOk ? 'f-phone' : 'f-state').focus();
+    return;
+  }
   const btn = document.getElementById('btn-submit');
+  const formErr = document.getElementById('form-error');
+  formErr.classList.remove('show');
   btn.disabled = true; btn.textContent = 'Sending…';
   const chips = [...document.querySelectorAll('.chip.on')].map(c => c.textContent.trim());
   try {
@@ -1989,19 +2003,24 @@ async function submitLead() {
     const data = await res.json();
     if (data.success) {
       document.getElementById('form-fields').style.display = 'none';
-      document.getElementById('form-success').classList.add('show');
+      const ok = document.getElementById('form-success');
+      ok.classList.add('show');
+      ok.focus({ preventScroll: true });
     } else throw new Error(data.message);
   } catch(err) {
-    alert('Something went wrong. Please call (424) 410-3376 or email keylimemaritime@gmail.com.\n\n(' + err.message + ')');
+    formErr.innerHTML = 'Your request didn\'t go through. Try again, or call <a href="tel:+14244103376">(424) 410-3376</a> and we\'ll take it over the phone.';
+    formErr.classList.add('show');
     btn.disabled = false; btn.textContent = 'Request My Free Quote';
   }
 }
+
+document.getElementById('form-fields').addEventListener('submit', e => { e.preventDefault(); submitLead(); });
 
 // Live blur validation
 [['f-name','f-name-err', v=>v.length>=2], ['f-phone','f-phone-err', v=>/^[\d\s\(\)\-\+\.]{7,}$/.test(v)], ['f-state','f-state-err', v=>v!=='']].forEach(([id,errId,check]) => {
   const el = document.getElementById(id);
   el.addEventListener('blur',  () => validateField(id, errId, check));
-  el.addEventListener('input', () => { el.classList.remove('error'); const e = document.getElementById(errId); if(e) e.classList.remove('show'); });
+  el.addEventListener('input', () => { el.classList.remove('error'); el.removeAttribute('aria-invalid'); const e = document.getElementById(errId); if(e) e.classList.remove('show'); });
 });
 </script>
 </body>
