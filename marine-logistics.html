@@ -1612,6 +1612,7 @@ footer {
               <textarea id="f-details" placeholder="Boat condition, access restrictions, timing…"></textarea>
             </div>
           </div>
+          <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button class="btn-submit" id="btn-submit" onclick="submitTransportLead()">Request My Transport Quote</button>
           <p class="form-note">
             By submitting you agree to be contacted about your transport request.
@@ -1823,23 +1824,26 @@ async function submitTransportLead() {
   const boatTypes = [...document.querySelectorAll('#chips-boat-type .chip.on')].map(c => c.textContent.trim());
   const services  = [...document.querySelectorAll('#chips-services .chip.on')].map(c => c.textContent.trim());
   try {
-    const res  = await fetch('https://api.web3forms.com/submit', {
+    const v = id => (document.getElementById(id) || {}).value || '';
+    const res  = await fetch('/api/send-quote', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        access_key:    'f2699280-1aa1-4234-b7cd-acbfd6855ac8',
-        subject:       'Marine Logistics Quote — ' + document.getElementById('f-name').value.trim(),
-        from_name:     'Key Lime Maritime Website (Marine Logistics)',
-        name:          document.getElementById('f-name').value.trim(),
-        phone:         document.getElementById('f-phone').value.trim(),
-        email:         document.getElementById('f-email').value || '—',
-        pickup_city:   document.getElementById('f-pickup').value.trim(),
-        delivery_city: document.getElementById('f-delivery').value.trim(),
-        length:        document.getElementById('f-length').value || '—',
-        transport_date:document.getElementById('f-date').value  || '—',
-        vessel_type:   boatTypes.length ? boatTypes.join(', ') : '—',
-        interested_in: services.length ? services.join(', ') : '—',
-        message:       document.getElementById('f-details').value || '—',
+        subject:  'Marine Logistics Quote — ' + v('f-name').trim(),
+        reply_to: v('f-email').trim(),
+        website:  v('f-website'),
+        fields: [
+          ['Name',           v('f-name').trim()],
+          ['Phone',          v('f-phone').trim()],
+          ['Email',          v('f-email').trim()],
+          ['Pickup City',    v('f-pickup').trim()],
+          ['Delivery City',  v('f-delivery').trim()],
+          ['Boat Length',    v('f-length')],
+          ['Transport Date', v('f-date')],
+          ['Vessel Type',    boatTypes.join(', ')],
+          ['Interested In',  services.join(', ')],
+          ['Details',        v('f-details')],
+        ],
       }),
     });
     const data = await res.json();

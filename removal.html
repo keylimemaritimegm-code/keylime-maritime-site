@@ -970,7 +970,8 @@ footer {
               <label for="f-details">Condition, access, title situation, urgency</label>
               <textarea id="f-details" placeholder="Any detail helps us quote accurately…"></textarea>
             </div>
-            <button class="form-submit" id="f-submit" onclick="submitForm('Removal Quote')">Submit Request</button>
+            <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <button class="form-submit" id="f-submit" onclick="submitForm('Removal Quote')">Submit Request</button>
           </div>
         </div>
         <div class="form-success" id="form-success">
@@ -1101,8 +1102,6 @@ function markField(id, ok) {
   if (err) err.classList.toggle('show', !ok);
 }
 
-const WEB3KEY = 'f2699280-1aa1-4234-b7cd-acbfd6855ac8';
-
 async function submitForm(subjectPrefix) {
   const name  = val('f-name').trim();
   const phone = val('f-phone').trim();
@@ -1118,19 +1117,23 @@ async function submitForm(subjectPrefix) {
   btn.disabled = true; btn.textContent = 'Sending…';
 
   const payload = {
-    access_key: WEB3KEY,
-    subject:    subjectPrefix + ' — ' + name,
-    from_name:  'Key Lime Maritime Website',
-    name, phone, state,
-    email:   val('f-email')   || '—',
-    city:    val('f-city')    || '—',
-    length:  val('f-length')  || '—',
-    loc:     val('f-loc')     || '—',
-    details: val('f-details') || '—',
+    subject:  subjectPrefix + ' — ' + name,
+    reply_to: val('f-email').trim(),
+    website:  val('f-website'),
+    fields: [
+      ['Name',            name],
+      ['Phone',           phone],
+      ['Email',           val('f-email').trim()],
+      ['State',           state],
+      ['City / Location', val('f-city')],
+      ['Boat Length',     val('f-length')],
+      ['Vessel Location', val('f-loc')],
+      ['Details',         val('f-details')],
+    ],
   };
 
   try {
-    const res  = await fetch('https://api.web3forms.com/submit', {
+    const res  = await fetch('/api/send-quote', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(payload),

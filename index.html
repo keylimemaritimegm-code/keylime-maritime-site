@@ -628,6 +628,7 @@ h2.section-title {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-auto-rows: 240px;
+  grid-auto-flow: dense;
   gap: 8px;
 }
 .gallery-grid-item { overflow: hidden; position: relative; border-radius: 10px; }
@@ -1473,14 +1474,10 @@ footer {
     </div>
     <div class="gallery-grid" aria-label="Photo gallery of boat removals">
 
-      <!-- Row 1: wide + 2 regular — converges from the left and right -->
+      <!-- Row 1: wide + 2 regular (night photo leads) — converges from the left and right -->
       <div class="gallery-grid-item wide gallery-left">
-        <img src="traileroversizehaulingboat.jpg" alt="Oversize trailer hauling a large boat" loading="lazy">
-        <div class="gallery-grid-caption">Oversize Haul</div>
-      </div>
-      <div class="gallery-grid-item gallery-right">
-        <img src="boatontrailerreadyforremoval.jpg" alt="Boat on trailer ready for removal" loading="lazy">
-        <div class="gallery-grid-caption">Ready for Removal</div>
+        <img src="nighttimesailboatontrailerdock.jpg" alt="Sailboat loaded on a trailer at a marina dock at night" loading="lazy" style="object-position: center 62%;">
+        <div class="gallery-grid-caption">Night Haul-Out</div>
       </div>
       <div class="gallery-grid-item gallery-right reveal-d1">
         <img src="trailerbringingboatoutofwater.jpg" alt="Trailer hauling a boat out of the water" loading="lazy">
@@ -1501,7 +1498,7 @@ footer {
         <div class="gallery-grid-caption">Crane Lift</div>
       </div>
 
-      <!-- Row 3: 4 regular -->
+      <!-- Row 3: regular + wide + regular -->
       <div class="gallery-grid-item gallery-left">
         <img src="oversizeloadtransportingboat.jpg" alt="Oversize load transporting a vessel" loading="lazy">
         <div class="gallery-grid-caption">Oversize Transport</div>
@@ -1510,7 +1507,7 @@ footer {
         <img src="sailboatcrane.jpg" alt="Sailboat being lifted by crane for removal" loading="lazy">
         <div class="gallery-grid-caption">Crane Removal</div>
       </div>
-      <div class="gallery-grid-item gallery-right">
+      <div class="gallery-grid-item wide gallery-right">
         <img src="abandonedmarinavessel.jpg" alt="Abandoned vessel at a marina dock" loading="lazy">
         <div class="gallery-grid-caption">Marina Pickup</div>
       </div>
@@ -1740,6 +1737,7 @@ footer {
               <textarea id="f-details" placeholder="Condition, access restrictions, urgency…"></textarea>
             </div>
           </div>
+          <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button type="submit" class="btn-submit" id="btn-submit">Request My Free Quote</button>
           <div class="form-error" id="form-error" role="alert"></div>
           <p class="form-note">
@@ -1982,22 +1980,25 @@ async function submitLead() {
   btn.disabled = true; btn.textContent = 'Sending…';
   const chips = [...document.querySelectorAll('.chip.on')].map(c => c.textContent.trim());
   try {
-    const res  = await fetch('https://api.web3forms.com/submit', {
+    const v = id => (document.getElementById(id) || {}).value || '';
+    const res  = await fetch('/api/send-quote', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        access_key:  'f2699280-1aa1-4234-b7cd-acbfd6855ac8',
-        subject:     'Boat Removal Quote — ' + document.getElementById('f-name').value.trim(),
-        from_name:   'Key Lime Maritime Website',
-        name:        document.getElementById('f-name').value.trim(),
-        phone:       document.getElementById('f-phone').value.trim(),
-        email:       document.getElementById('f-email').value || '—',
-        state:       document.getElementById('f-state').value,
-        location:    document.getElementById('f-city').value   || '—',
-        length:      document.getElementById('f-length').value || '—',
-        vessel_loc:  document.getElementById('f-loc').value    || '—',
-        vessel_type: chips.length ? chips.join(', ') : '—',
-        message:     document.getElementById('f-details').value || '—',
+        subject:  'Boat Removal Quote — ' + v('f-name').trim(),
+        reply_to: v('f-email').trim(),
+        website:  v('f-website'),
+        fields: [
+          ['Name',            v('f-name').trim()],
+          ['Phone',           v('f-phone').trim()],
+          ['Email',           v('f-email').trim()],
+          ['State',           v('f-state')],
+          ['City / Location', v('f-city')],
+          ['Boat Length',     v('f-length')],
+          ['Vessel Location', v('f-loc')],
+          ['Vessel Type',     chips.join(', ')],
+          ['Details',         v('f-details')],
+        ],
       }),
     });
     const data = await res.json();

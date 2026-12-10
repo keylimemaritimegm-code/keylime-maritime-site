@@ -58,8 +58,6 @@ function markField(id, ok) {
   if (err) err.classList.toggle('show', !ok);
 }
 
-const WEB3KEY = 'f2699280-1aa1-4234-b7cd-acbfd6855ac8';
-
 async function submitForm(subjectPrefix) {
   const name  = val('f-name').trim();
   const phone = val('f-phone').trim();
@@ -75,19 +73,23 @@ async function submitForm(subjectPrefix) {
   btn.disabled = true; btn.textContent = 'Sending…';
 
   const payload = {
-    access_key: WEB3KEY,
-    subject:    subjectPrefix + ' — ' + name,
-    from_name:  'Key Lime Maritime Website',
-    name, phone, state,
-    email:   val('f-email')   || '—',
-    city:    val('f-city')    || '—',
-    length:  val('f-length')  || '—',
-    loc:     val('f-loc')     || '—',
-    details: val('f-details') || '—',
+    subject:  subjectPrefix + ' — ' + name,
+    reply_to: val('f-email').trim(),
+    website:  val('f-website'),
+    fields: [
+      ['Name',            name],
+      ['Phone',           phone],
+      ['Email',           val('f-email').trim()],
+      ['State',           state],
+      ['City / Location', val('f-city')],
+      ['Boat Length',     val('f-length')],
+      ['Vessel Location', val('f-loc')],
+      ['Details',         val('f-details')],
+    ],
   };
 
   try {
-    const res  = await fetch('https://api.web3forms.com/submit', {
+    const res  = await fetch('/api/send-quote', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(payload),
